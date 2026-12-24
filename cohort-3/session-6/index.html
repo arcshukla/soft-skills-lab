@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Soft Skills Lab</title>
+<link rel="icon" type="image/png" href="../../assets/favicon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/engine.css">
+</head>
+<body>
+
+<div class="app">
+  <div class="hub-strip" id="hubStrip"></div>
+  <div class="topbar">
+    <div class="eyebrow" id="eyebrow"></div>
+    <div class="masthead">
+      <h1 id="masthead-title"></h1>
+      <div class="progress-pill" id="progressPill"></div>
+    </div>
+    <nav class="tabs" id="tabs"></nav>
+  </div>
+
+  <main id="main"></main>
+
+  <div class="about-strip">
+    <img class="avatar-photo" id="mentorPhoto" src="" alt="">
+    <div class="about-strip-body">
+      <div class="about-strip-name" id="mentorName"></div>
+      <div class="about-strip-role" id="mentorRole"></div>
+      <div class="about-bio" id="mentorBio"></div>
+      <button class="about-toggle" id="aboutToggle">About the mentor ▾</button>
+    </div>
+    <div class="link-row" id="linkRow"></div>
+  </div>
+
+  <footer><span id="footerLine"></span><div class="copyright">© 2026 The Soft Skills Lab. All rights reserved.</div></footer>
+</div>
+
+<script src="../assets/engine.js"></script>
+<script src="data.js"></script>
+<script>SSLEngine.renderSession(SESSION_DATA);</script>
+</body>
+</html>

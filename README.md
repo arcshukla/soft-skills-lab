@@ -21,12 +21,68 @@ Interactive companion site for a soft skills mentorship practice, organized by c
 │   ├── session-2/index.html
 │   ├── session-3/index.html
 │   └── session-4/index.html
+├── cohort-3/
+│   ├── index.html          → Cohort 3's own page: lists its sessions
+│   ├── assets/
+│   │   ├── engine.css      → shared styles for every Cohort 3 session
+│   │   └── engine.js       → shared renderer + all widget logic for every Cohort 3 session
+│   ├── session-1/
+│   │   ├── index.html      → thin shell — no content, just loads engine.css/js + data.js
+│   │   └── data.js         → ALL of session 1's content lives here
+│   ├── session-2/ ... session-6/   → same two-file pattern
 └── cohort-N/                → add new cohorts the same way
     ├── index.html
     └── session-1/index.html
 ```
 
 Three levels: **Home → Cohort → Session**. The root homepage never lists individual sessions — it only lists cohorts. Each cohort has its own page listing that cohort's sessions.
+
+### Two session architectures in this repo
+
+Cohorts 1 and 2 (`marathon-cohort-1/`, `cohort-2/`) use the **original pattern**: every session is one fully self-contained `index.html` file with its own embedded `<style>` and `<script>` — content, layout, and widget logic all duplicated per file. That's simple to read in isolation but means a layout tweak has to be copy-pasted across every session file.
+
+Cohort 3 uses a **data-driven engine** instead (see below) — content lives in small `data.js` files, and the HTML/CSS/widget logic lives once, shared by all six sessions. This is the pattern to follow for any future cohort.
+
+## Cohort 3's engine architecture (the data-driven pattern)
+
+Each Cohort 3 session folder has exactly two files:
+
+- **`index.html`** — a thin shell (~40 lines). It has no content at all: just empty containers (`#hubStrip`, `#eyebrow`, `#main`, etc.), a `<link>` to `../assets/engine.css`, and two `<script>` tags: `../assets/engine.js` then `data.js`. It is identical across all six sessions, byte-for-byte except nothing — don't edit it per session.
+- **`data.js`** — a single `SESSION_DATA` object. This is 100% of that session's content: title, eyebrow text, and a `modules` array. Each module is a tab, and each module's `blocks` array is an ordered list of content pieces (a lede paragraph, a rule card, a good/bad example pair, a comparison table, a tiered "beginner vs. experienced" callout, an accordion, a filterable vault, a live builder tool with data-driven pass/fail checks, a countdown timer, a dilemma poll, a kanban roadmap, or a homework checklist).
+
+`cohort-3/assets/engine.js` reads a session's `SESSION_DATA` and renders the entire page from it — tabs, panels, and every interactive widget. **To change what a session says, edit its `data.js` — never `index.html` or the engine.** To change how something *looks or behaves* everywhere at once (e.g. restyle every example card, or change how the timer counts down), edit `engine.css` / `engine.js` once and all six sessions update together.
+
+### Block types available in `data.js`
+
+| `type` | What it renders | Key fields |
+|---|---|---|
+| `lede` | Intro paragraph | `text` |
+| `tierCallout` | Side-by-side "new to this / already experienced" boxes | `beginner`, `experienced` |
+| `ruleCard` | Numbered/lettered rule with a title + body | `letter`, `title`, `body`, `quote` (optional) |
+| `examplePair` | Side-by-side bad/good example bubbles | `badLabel`, `badBubble`, `badWhy`, `goodLabel`, `goodBubble`, `goodWhy` |
+| `infoCard` | Freeform card (raw HTML body) | `title` (optional), `html` |
+| `table` | Comparison table | `headers`, `rows` |
+| `accordion` | Expandable Q&A / scenario list | `items: [{tag, q, a}]` |
+| `vault` | Accordion with category filter chips | `items: [{category, q, a}]` |
+| `builder` | Live text-input tool with a preview + pass/fail checks — fully data-driven, no bespoke JS needed | `fields`, `previewTemplate` (`{{field\|fallback}}` syntax), `checks` (see below) |
+| `timer` | Countdown with one or more stages, start/pause/reset/skip | `stages: [{label, seconds}]` |
+| `dilemma` | Low-pressure self-select poll with instant good/warn/bad reveal | `scenario`, `options: [{text, verdict, reveal}]` |
+| `kanban` | Multi-column checklist board with add/remove (used for the 90-Day Roadmap) | `columns: [{label, range, items}]` |
+| `checklist` | Homework / self-audit list with a progress bar | `tasks: [{title, body}]` |
+
+**Builder checks** are themselves data, interpreted by a small rule engine in `engine.js` (`runCheck`) — no JavaScript needs to be written per session. Supported test types: `notEmpty`, `minLength`, `maxWords`, `includesAny`, `excludesAny`, `allFieldsFilled`, `hasNumber`. Example:
+```js
+{label:'Under 75 words', test:{type:'maxWords', field:'msg', value:75}, passText:'...', failText:'...', neutralText:'Start typing to check.'}
+```
+
+### Adding a 7th Cohort 3 session (or a brand new cohort using this pattern)
+
+1. `mkdir cohort-3/session-7`
+2. Copy any existing session's `index.html` into it unchanged (it's generic).
+3. Write a new `data.js` with a `SESSION_DATA` object following the shape above.
+4. Add the session to the `SESSIONS` array in `cohort-3/index.html`.
+
+No build step — this is still pure static HTML/CSS/JS, just organized so content and presentation don't have to be copy-pasted together.
 
 ## Adding a new cohort
 
