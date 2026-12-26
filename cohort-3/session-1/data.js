@@ -47,6 +47,13 @@ const SESSION_DATA = {
           ['Medium / blog','Technical breakdowns — "How I solved X using Y"'],
           ['Instagram / Twitter','Keep personal separate — audit privacy settings'],
         ] },
+        { type:'infoCard', title:'Engagement Without Burnout: The Comment-First Approach', html:'<p class="card-note">You don\'t need to publish articles daily. Leave thoughtful comments on posts by people you admire — one smart comment can outperform a mediocre post. Add a perspective, not just "Great post!"; ask a genuine follow-up question; share a related lesson from your own work.</p>' },
+        { type:'examplePair', badLabel:'The empty comment', goodLabel:'The perspective comment',
+          badBubble:'Great post! Very insightful 👍', badWhy:'<b>Why it fails:</b> could be posted on literally any content ever published — proves you read the headline, not the post.',
+          goodBubble:'This mirrors what we hit scaling our checkout service last year — curious how you handled cache invalidation across regions? We ended up eating some stale-read bugs before landing on a TTL-based approach.', goodWhy:'<b>Why it works:</b> adds a real experience, asks a specific question, and signals genuine hands-on knowledge.' },
+        { type:'examplePair', badLabel:'The self-promotion comment', goodLabel:'The lesson-sharing comment',
+          badBubble:'Nice! I also write about this on my blog, check it out: [link]', badWhy:'<b>Why it fails:</b> hijacks someone else\'s post to promote yourself — reads as opportunistic, not engaged.',
+          goodBubble:'Learned this the hard way on a side project — assumed the cache would just invalidate itself and shipped a nasty bug to prod. Would love to know if you hit any edge cases with concurrent writes.', goodWhy:'<b>Why it works:</b> shares a real lesson without self-promoting, and the follow-up question invites a genuine reply.' },
       ]
     },
     {
@@ -61,8 +68,16 @@ const SESSION_DATA = {
         { type:'examplePair', badLabel:'Weak — frontend duty list', goodLabel:'Strong — frontend with scope',
           badBubble:'Helped with the frontend of the team\'s dashboard project.', badWhy:'<b>Why it fails:</b> "helped with" is passive and vague — no tech named, no outcome measured.',
           goodBubble:'Built a React dashboard consumed by 40+ internal users daily, cutting manual reporting time from 3 hours to 15 minutes per week.', goodWhy:'<b>Why it works:</b> names the tech, the audience size, and a concrete time-saved metric.' },
+        { type:'infoCard', title:'Estimating Impact When You Have No Numbers: 4 Proxies', html:`
+          <div class="rule-card" style="margin:0 0 10px;"><div class="rule-letter soft">1</div><div><h3>Test Coverage %</h3><p>If you added tests, estimate the coverage increase — e.g., "Increased unit test coverage from 40% to 78%."</p></div></div>
+          <div class="rule-card" style="margin:0 0 10px;"><div class="rule-letter soft">2</div><div><h3>Latency / Load Time</h3><p>Before/after load times are easy to measure locally. Run benchmarks and quote them.</p></div></div>
+          <div class="rule-card" style="margin:0 0 10px;"><div class="rule-letter soft">3</div><div><h3>Team / Scale Context</h3><p>Mention team size, simulated user load, or lines of code refactored as scale indicators.</p></div></div>
+          <div class="rule-card" style="margin:0;"><div class="rule-letter soft">4</div><div><h3>Relative Improvement</h3><p>A percentage change, even estimated, beats a vague claim. "Reduced build time by ~40%" is fair.</p></div></div>` },
+        { type:'examplePair', badLabel:'Fabricated precision', goodLabel:'Honest, labeled estimate',
+          badBubble:'Improved application performance by 47.3%.', badWhy:'<b>Why it fails:</b> a number this precise implies rigorous measurement — if asked "how did you measure that?" and you can\'t answer, it damages your credibility on everything else in the resume.',
+          goodBubble:'Estimated ~30–40% faster page loads based on local before/after benchmarking with Chrome DevTools.', goodWhy:'<b>Why it works:</b> the range and the method are both honest — defensible in an interview, and still far more compelling than no number at all.' },
         { type:'tierCallout',
-          beginner:'No real numbers yet? Estimate honestly: test coverage you added, a before/after load time you benchmarked locally, team size, or a labeled percentage range ("~30–40% faster, based on local benchmarking").',
+          beginner:'No real numbers yet? Use the 4 proxies above — test coverage, latency, scale context, or relative improvement.',
           experienced:'A suspiciously precise, unexplained number ("47.3% improvement") damages credibility if an interviewer asks how you measured it. Keep your numbers defensible.' },
         { type:'infoCard', title:'The Modular Cover Letter', html:'<p class="card-note">Swap only three pieces per application — everything else stays: <b>1) The Hook</b> (name the role and company specifically), <b>2) The Proof Block</b> (top 2 bullets matched to the job description + 3 keywords), <b>3) Call to Action</b> (request a meeting, share your portfolio). Total tailoring time: under 5 minutes.</p>' },
       ]

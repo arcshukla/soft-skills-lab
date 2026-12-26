@@ -119,6 +119,18 @@
       return `<div class="kanban" id="${id}"></div>`;
     },
 
+    flashcards(b){
+      const id = 'fc_'+Math.random().toString(36).slice(2,8);
+      setTimeout(()=>initFlashcards(id, b.cards), 0);
+      return `<div class="card">${b.title?`<h3>${b.title}</h3>`:''}${b.lede?`<p style="color:var(--ink-soft); font-size:13.5px; margin-top:-6px;">${b.lede}</p>`:''}<div class="flash-grid" id="${id}"></div></div>`;
+    },
+
+    ratioBar(b){
+      const segs = b.segments.map(s=>`<div class="ratio-seg" style="background:${s.color}; flex:0 0 ${s.pct}%;">${s.label}</div>`).join('');
+      const legend = b.segments.map(s=>`<span><b>${s.pctLabel||s.pct+'%'}</b> ${s.legend}</span>`).join('');
+      return `<div class="card">${b.title?`<h3>${b.title}</h3>`:''}<div class="ratio-bar">${segs}</div><div class="ratio-legend">${legend}</div>${b.note?`<p class="card-note" style="margin-top:14px;">${b.note}</p>`:''}</div>`;
+    },
+
     checklist(b){
       const id = 'cl_'+(b.id||Math.random().toString(36).slice(2,8));
       setTimeout(()=>initChecklist(id), 0);
@@ -163,6 +175,24 @@
       </div>`).join('');
     mount.querySelectorAll('.qa-item').forEach(div=>{
       div.querySelector('.qa-q').onclick = ()=> div.classList.toggle('open');
+    });
+  }
+
+  function initFlashcards(mountId, cards){
+    const mount = document.getElementById(mountId);
+    if(!mount) return;
+    cards.forEach(c=>{
+      const card = document.createElement('div');
+      card.className = 'flash-card';
+      card.innerHTML = `<div class="flash-inner">
+        <div class="flash-face flash-front"><h3>${c.name}</h3><div class="flash-hint">Click to reveal ▸</div></div>
+        <div class="flash-face flash-back">
+          <div class="flash-tier">The Analogy</div><p>${c.analogy}</p>
+          <div class="flash-tier">The Technical Reality</div><p>${c.tech}</p>
+        </div>
+      </div>`;
+      card.onclick = ()=> card.classList.toggle('flipped');
+      mount.appendChild(card);
     });
   }
 

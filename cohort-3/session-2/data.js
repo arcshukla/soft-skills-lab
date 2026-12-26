@@ -43,6 +43,19 @@ const SESSION_DATA = {
           ['Main pain point','Unqualified candidates','Unfilled roles slowing ship dates'],
           ['Emphasize','Core skills, experience, domain','Technical trade-offs, system impact'],
         ] },
+        { type:'infoCard', title:'Spot the Audience', html:'<p class="card-note">Pick who\'s most likely speaking, then see the reasoning — the language gives it away once you know what to listen for.</p>' },
+        { type:'dilemma', scenario:'"I noticed you\'re scaling the payments team and have 3 open backend reqs this quarter."', options:[
+            {text:'Recruiter / TA', verdict:'good', reveal:'Pipeline volume and role-count language is a recruiter\'s world, not an engineer\'s.'},
+            {text:'Engineering Manager', verdict:'bad', reveal:'Actually Recruiter / TA — "3 open reqs" is pipeline-volume language, not a technical lead-in.'},
+          ] },
+        { type:'dilemma', scenario:'"I read your write-up on migrating the monolith to microservices — I hit the same data-consistency wall last year."', options:[
+            {text:'Recruiter / TA', verdict:'bad', reveal:'Actually Engineering Manager — this speaks to technical architecture and trade-offs, not pipeline metrics.'},
+            {text:'Engineering Manager', verdict:'good', reveal:'Speaks to technical architecture and trade-offs — a hiring manager\'s priority, not pipeline metrics.'},
+          ] },
+        { type:'dilemma', scenario:'"I\'m currently serving notice and can join within 3 weeks, open to backend or infra roles."', options:[
+            {text:'Recruiter / TA', verdict:'good', reveal:'Notice period and role flexibility are exactly what a recruiter screens for first.'},
+            {text:'Engineering Manager', verdict:'bad', reveal:'Actually Recruiter / TA — notice period and role flexibility are recruiter screening criteria, not engineering concerns.'},
+          ] },
       ]
     },
     {

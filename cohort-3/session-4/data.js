@@ -23,6 +23,19 @@ const SESSION_DATA = {
         { type:'tierCallout',
           beginner:'No prior team or company experience to name in "Immediate Value"? Use a coursework or personal project that maps to a problem the role description names.',
           experienced:'The common miss at this level is staying generic in step 2. Name the actual problem from the job post or the company\'s engineering blog, not a generic domain.' },
+        { type:'builder', id:'pitch', fields:[
+            {id:'fit', label:'Technical Fit', placeholder:'e.g. I bring 4 years of experience in distributed systems...'},
+            {id:'value', label:'Immediate Value', placeholder:'...which directly matches your team\'s current focus on...'},
+            {id:'growth', label:'Growth Alignment', placeholder:'...and I thrive in environments scaling...'},
+          ],
+          previewTemplate:'{{fit|[Technical Fit]}} {{value|[Immediate Value]}} {{growth|[Growth Alignment]}}',
+          previewEmpty:'Your pitch will assemble here as you type...',
+          checks:[
+            {label:'Technical Fit has a concrete marker', test:{type:'hasNumber', field:'fit'}, passText:'A number (years, scale) makes this concrete.', failText:'Add a number — years of experience, scale, or team size.', neutralText:'Start typing to check.'},
+            {label:'Immediate Value references THEM', test:{type:'includesAny', field:'value', values:['team','your','project','focus']}, passText:'Ties directly to their team or project.', failText:'Reference their specific team, project, or focus — not just your own skills.', neutralText:'Start typing to check.'},
+            {label:'Growth Alignment is present', test:{type:'notEmpty', field:'growth'}, passText:'Closes the pitch with genuine domain or culture alignment.', neutralText:'Start typing to check.'},
+          ]
+        },
       ]
     },
     {
@@ -57,10 +70,24 @@ const SESSION_DATA = {
           ['Doc / Email','Strategic updates, RFCs, formal decisions','Fragmented threads that force back-and-forth replies'],
           ['1:1 / Live sync','Complex alignment, delicate feedback','Meetings with no pre-shared agenda or outcome goal'],
         ] },
-        { type:'infoCard', title:'The BLUF (Bottom Line Up Front) Status Update', html:`<div class="bubble">Project Update: Auth Module Migration
+        { type:'infoCard', title:'A BLUF (Bottom Line Up Front) Status Update — Example', html:`<div class="bubble">Project Update: Auth Module Migration
 Done: Completed JWT token validation logic; test coverage now at 92%.
 In Progress: Integrating DB schema updates; targeting staging by Thursday EOD.
 Blocker: Awaiting security audit approval (Ticket #1234). If unblocked by tomorrow 2 PM, we stay on schedule.</div><p class="card-note" style="margin-top:10px;">Managers hate being surprised by missed deadlines — flagging blockers before they cause a delay positions you as proactive, not a passive task-follower.</p>` },
+        { type:'builder', id:'bluf', fields:[
+            {id:'project', label:'Project Name', placeholder:'e.g. Auth Module Migration'},
+            {id:'done', label:'Done (with metrics/links)', placeholder:'What was completed?'},
+            {id:'progress', label:'In Progress (with ETA)', placeholder:'What\'s underway, and by when?'},
+            {id:'blocker', label:'Blocker or Risk (with action needed)', placeholder:'What\'s blocking you, and what\'s needed to clear it?'},
+          ],
+          previewTemplate:'Project Update: {{project|[Project Name]}}\n\nDone: {{done|[what was completed]}}\nIn Progress: {{progress|[what\'s underway]}}\nBlocker: {{blocker|[what\'s blocking, and what\'s needed]}}',
+          previewEmpty:'Your status update will assemble here as you type...',
+          checks:[
+            {label:'Done includes a metric', test:{type:'hasNumber', field:'done'}, passText:'A number or % makes this verifiable.', failText:'Add a number — test coverage, count, or a link.', neutralText:'Start typing to check.'},
+            {label:'In Progress has an ETA', test:{type:'includesAny', field:'progress', values:['by','eta','monday','tuesday','wednesday','thursday','friday','eod','am','pm','tomorrow','week','today']}, passText:'A timeframe is visible.', failText:'Add a day or deadline — "soon" isn\'t an ETA.', neutralText:'Start typing to check.'},
+            {label:'Blocker names the action needed', test:{type:'includesAny', field:'blocker', values:['if','once','need','pending','waiting on','approval','awaiting','requires','unblock']}, passText:'Clear on what would unblock this.', failText:'State what specifically would clear this blocker, and by when.', neutralText:'Start typing to check.'},
+          ]
+        },
         { type:'ruleCard', letter:'B', title:'Disagree and Commit — Separate the Person From the System', body:'"I agree with the goal of reducing latency here. My concern with Option A is the database write-load during peak hours. What if we evaluated Option B to offload reads to a cache instead?"' },
       ]
     },
