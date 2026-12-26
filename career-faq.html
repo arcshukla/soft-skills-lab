@@ -30,6 +30,10 @@
   p.lede{font-size:15.5px; color:var(--ink-soft); max-width:600px; line-height:1.6; margin:0 0 32px;}
 
   /* ---------- accordion ---------- */
+  .faq-section-title{font-size:20px; margin:34px 0 6px;}
+  .faq-links{margin:8px 0 0; padding-left:18px;}
+  .faq-links a{color:var(--brand); font-weight:600; font-size:13.5px; text-decoration:none;}
+  .faq-links a:hover{text-decoration:underline;}
   .faq-item{border:1px solid var(--line); border-radius:14px; margin-bottom:12px; overflow:hidden; background:var(--card);}
   .faq-q{
     padding:18px 20px; font-size:15px; font-weight:700; cursor:pointer;
@@ -46,7 +50,7 @@
     padding:0 20px; max-height:0; overflow:hidden;
     transition:max-height .35s ease, padding .35s ease;
   }
-  .faq-item.open .faq-a{padding:0 20px 22px; max-height:900px;}
+  .faq-item.open .faq-a{padding:0 20px 22px; max-height:1800px;}
 
   .faq-block{margin-bottom:14px;}
   .faq-block:last-child{margin-bottom:0;}
@@ -79,6 +83,10 @@
   <p class="lede">Straight answers to the questions students ask most about AI, job security, and what actually matters in interviews now. Tap a question to expand it.</p>
 
   <div id="faqList"></div>
+
+  <h2 class="faq-section-title">Resumes, LinkedIn &amp; Workplace Communication</h2>
+  <p class="lede" style="margin-top:0;">Practical answers on getting noticed, getting parsed, and communicating clearly once you are in the job. Each links to a longer guide.</p>
+  <div id="faqList2"></div>
 
   <footer>The Soft Skills Lab</footer>
 </div>
@@ -123,8 +131,72 @@ const FAQ = [
   },
 ];
 
-const faqList = document.getElementById('faqList');
-FAQ.forEach((item, i)=>{
+
+const FAQ2 = [
+  {
+    tag: 'R1',
+    q: 'Does an ATS automatically reject my resume? How do I write one that gets through?',
+    reality: "At most levels an ATS is less a rejection engine and more a parsing and search system. It matters twice: when your resume is uploaded (is it parsed correctly?) and when a recruiter searches (do your keywords match?). Plain, single-column formatting, standard section names, consistent dates, and the exact wording of the job description keep you both parseable and findable.",
+    realityList: [
+      '<b>Avoid</b> tables, text boxes, icons, rating bars, and decorative symbols — they often fail to parse.',
+      '<b>Use</b> standard fonts, plain bullets, full month-and-year dates, and a PDF named Firstname_Lastname_Role.pdf.',
+      '<b>Keep two versions</b> if you apply through Workday-style systems: a plain standardised one for the system and a richer one for humans.',
+    ],
+    takeaway: 'Treat the ATS as something to understand, not to fight. LinkedIn is your source of truth, the resume is your story, and the system-friendly version is a gate you pass through.',
+    links: [
+      {t:'ATS Is Not Your Enemy — Misunderstanding It Is', u:'https://medium.com/@arc.shukla/ats-is-not-your-enemy-misunderstanding-it-is-404405c94b18'},
+      {t:'Workday Resume Metadata: Keywords & Edge Cases to Avoid', u:'https://medium.com/@arc.shukla/workday-resume-metadata-keywords-edge-cases-to-avoid-0b2607c9aca4'},
+    ],
+  },
+  {
+    tag: 'R2',
+    q: 'What should a student or fresher resume look like?',
+    reality: "One page, single column, plain bullets, and projects front and center. Education sits near the top because it is your strongest credential, followed by projects, any internship, grouped skills, and optional achievements. Every project should say what you built, with which tech, and with what measurable result.",
+    realityList: [
+      '<b>The core formula:</b> "Built X using Y, resulting in Z."',
+      '<b>Must-haves:</b> degree and year, 2–3 meaningful projects, a structured skills section, and a GitHub or portfolio link.',
+      '<b>Common mistakes:</b> listing duties instead of outcomes, no numbers, vague projects, and layouts that break parsing.',
+    ],
+    takeaway: 'Projects over coursework, impact over activities, clarity over length. Recruiters often decide in a few seconds — make those seconds easy.',
+    links: [
+      {t:'The Perfect One-Page Resume for Students', u:'https://medium.com/@arc.shukla/the-perfect-one-page-resume-for-students-format-mistakes-to-avoid-and-must-haves-5f5700e6ab81'},
+      {t:'IMPACT – VISIBLE – CLEAR: The Modern Guide', u:'https://medium.com/@arc.shukla/impact-visible-clear-the-modern-guide-to-resume-linkedin-career-visibility-43f87778071c'},
+    ],
+  },
+  {
+    tag: 'R3',
+    q: 'How do I make my LinkedIn profile work for me — beyond the headline?',
+    reality: "Treat LinkedIn as a discovery engine, not a copy of your resume. Besides a keyword-rich headline and a story-style About section, the sections that build trust are Projects, Featured, and Recommendations.",
+    realityList: [
+      '<b>Projects:</b> problem, solution, outcome, tech used, and a link.',
+      '<b>Featured:</b> pin your resume, best repo, a write-up, or a demo — best first.',
+      '<b>Recommendations:</b> request specific ones from managers, mentors, and peers, naming the project you want them to speak to.',
+      '<b>Routine:</b> one post, two thoughtful comments, and five meaningful connections a week.',
+    ],
+    takeaway: 'Consistency beats virality. A small, steady routine and a complete profile outperform an occasional viral post.',
+    links: [
+      {t:'IMPACT – VISIBLE – CLEAR: The Modern Guide', u:'https://medium.com/@arc.shukla/impact-visible-clear-the-modern-guide-to-resume-linkedin-career-visibility-43f87778071c'},
+    ],
+  },
+  {
+    tag: 'R4',
+    q: 'How do I communicate more clearly at work and in interviews?',
+    reality: "Communication succeeds when the listener understands, not when the speaker sounds fluent. Structure your thinking, be concrete, and match your tone to the situation.",
+    realityList: [
+      '<b>Use the 7 Cs:</b> clear, concise, concrete, correct, coherent, complete, courteous.',
+      '<b>Lead with the outcome:</b> status first, then the delay or blocker, then the plan.',
+      '<b>Ask for help well:</b> say what you tried and where exactly you are stuck.',
+      '<b>In interviews:</b> use STAR, say "I" when you mean your own contribution, and think aloud instead of reciting a script.',
+    ],
+    takeaway: 'Technical skill may get you hired, but clear communication builds credibility, trust, and promotions.',
+    links: [
+      {t:'Soft Skill: Mastering Workplace Communication', u:'https://medium.com/@arc.shukla/softskill-mastering-workplace-communication-1e0c1cb52fce'},
+    ],
+  },
+];
+
+function renderFaq(items, mount, openFirst){
+items.forEach((item, i)=>{
   const div = document.createElement('div');
   div.className = 'faq-item';
 
@@ -146,12 +218,16 @@ FAQ.forEach((item, i)=>{
         <span class="faq-block-label">The Takeaway</span>
         <p>${item.takeaway}</p>
       </div>
+      ${item.links ? `<div class="faq-block"><span class="faq-block-label">Read More</span><ul class="faq-links">${item.links.map(l=>`<li><a href="${l.u}" target="_blank" rel="noopener">${l.t} ↗</a></li>`).join('')}</ul></div>` : ''}
     </div>
   `;
   div.querySelector('.faq-q').onclick = ()=> div.classList.toggle('open');
-  faqList.appendChild(div);
-  if(i === 0) div.classList.add('open');
+  mount.appendChild(div);
+  if(openFirst && i === 0) div.classList.add('open');
 });
+}
+renderFaq(FAQ, document.getElementById('faqList'), true);
+renderFaq(FAQ2, document.getElementById('faqList2'), false);
 </script>
 </body>
 </html>

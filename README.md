@@ -67,6 +67,9 @@ Each Cohort 3 session folder has exactly two files:
 | `builder` | Live text-input tool with a preview + pass/fail checks — fully data-driven, no bespoke JS needed | `fields`, `previewTemplate` (`{{field\|fallback}}` syntax), `checks` (see below) |
 | `timer` | Countdown with one or more stages, start/pause/reset/skip | `stages: [{label, seconds}]` |
 | `dilemma` | Low-pressure self-select poll with instant good/warn/bad reveal | `scenario`, `options: [{text, verdict, reveal}]` |
+| `flashcards` | Click-to-flip concept cards (analogy on one side, technical reality on the other) | `title`, `cards: [{name, analogy, tech}]` |
+| `ratioBar` | Proportional coloured bar with a legend | `segments: [{label, pct, color, legend}]`, `note` |
+| `readMore` | Link cards to articles for further reading (opens in a new tab) | `items: [{title, url, blurb, source}]` |
 | `kanban` | Multi-column checklist board with add/remove (used for the 90-Day Roadmap) | `columns: [{label, range, items}]` |
 | `checklist` | Homework / self-audit list with a progress bar | `tasks: [{title, body}]` |
 

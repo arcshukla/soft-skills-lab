@@ -125,6 +125,11 @@
       return `<div class="card">${b.title?`<h3>${b.title}</h3>`:''}${b.lede?`<p style="color:var(--ink-soft); font-size:13.5px; margin-top:-6px;">${b.lede}</p>`:''}<div class="flash-grid" id="${id}"></div></div>`;
     },
 
+    readMore(b){
+      const items = b.items.map(i=>`<a class="readmore-item" href="${i.url}" target="_blank" rel="noopener"><span class="readmore-src">${i.source||'Medium'}</span><span class="readmore-title">${i.title}</span><span class="readmore-blurb">${i.blurb||''}</span><span class="readmore-go">Read the article ↗</span></a>`).join('');
+      return `<div class="card"><h3>${b.title||'Go Deeper'}</h3>${b.lede?`<p class="card-note" style="margin-bottom:12px;">${b.lede}</p>`:''}<div class="readmore-grid">${items}</div></div>`;
+    },
+
     ratioBar(b){
       const segs = b.segments.map(s=>`<div class="ratio-seg" style="background:${s.color}; flex:0 0 ${s.pct}%;">${s.label}</div>`).join('');
       const legend = b.segments.map(s=>`<span><b>${s.pctLabel||s.pct+'%'}</b> ${s.legend}</span>`).join('');

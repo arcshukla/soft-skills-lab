@@ -176,6 +176,27 @@ textarea.field-input:focus{outline:none; border-color:var(--brand-soft);}
 .flash-back .flash-tier:first-child{margin-top:0;}
 .flash-back p{margin:2px 0 0; font-size:12px; color:var(--ink); line-height:1.4;}
 
+/* ---------- read more ---------- */
+.readmore-grid{display:grid; grid-template-columns:1fr 1fr; gap:12px;}
+@media(max-width:680px){.readmore-grid{grid-template-columns:1fr;}}
+.readmore-item{display:flex; flex-direction:column; gap:4px; padding:14px; border:1px solid var(--line); border-radius:12px; text-decoration:none; background:var(--paper); transition:border-color .15s, transform .15s;}
+.readmore-item:hover{border-color:var(--brand-soft); transform:translateY(-1px);}
+.readmore-src{font-family:'IBM Plex Mono',monospace; font-size:10px; font-weight:700; color:var(--brand-soft); text-transform:uppercase; letter-spacing:.05em;}
+.readmore-title{font-weight:700; font-size:14px; color:var(--ink); line-height:1.35;}
+.readmore-blurb{font-size:12.5px; color:var(--ink-soft); line-height:1.5;}
+.readmore-go{font-size:12px; font-weight:600; color:var(--brand); margin-top:4px;}
+
+/* ---------- sample resume sheet ---------- */
+.resume-sheet{background:#fff; color:#1b1f2a; border:1px solid var(--line); border-radius:6px; padding:26px 30px; font-family:Arial,Helvetica,sans-serif; font-size:12.5px; line-height:1.5; box-shadow:0 2px 10px rgba(0,0,0,.06); max-width:760px; margin:6px auto 0;}
+.resume-sheet h4{margin:0; font-size:20px; letter-spacing:.01em;}
+.resume-sheet .rs-contact{color:#2a4d9b; font-size:11.5px; margin:2px 0 10px;}
+.resume-sheet .rs-sec{font-weight:700; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:#2a4d9b; border-bottom:1.5px solid #2a4d9b; padding-bottom:2px; margin:12px 0 6px;}
+.resume-sheet .rs-row{display:flex; justify-content:space-between; gap:10px; font-weight:700;}
+.resume-sheet .rs-row span:last-child{font-weight:400; color:#555;}
+.resume-sheet ul{margin:3px 0 6px; padding-left:18px;}
+.resume-sheet li{margin-bottom:2px;}
+.resume-note{font-size:12px; color:var(--ink-soft); margin:10px auto 0; max-width:760px;}
+
 /* ---------- ratio bar ---------- */
 .ratio-bar{display:flex; width:100%; height:38px; border-radius:9px; overflow:hidden; margin:14px 0 8px;}
 .ratio-seg{display:flex; align-items:center; justify-content:center; color:#fff; font-family:'IBM Plex Mono',monospace; font-size:11.5px; font-weight:700;}
